@@ -12,7 +12,7 @@ export class ParseUrlRequestDto {
   @IsOptional()
   @IsBoolean()
   @JSONSchema({
-    description: 'Force refresh cached metadata',
+    description: 'Force refresh cached metadata, rewrite metadata in database',
     example: false,
     default: false,
   })

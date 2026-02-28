@@ -885,7 +885,7 @@ export namespace Prisma {
     title: string | null
     description: string | null
     imageUrl: string | null
-    shortenedUrl: string | null
+    slug: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -896,7 +896,7 @@ export namespace Prisma {
     title: string | null
     description: string | null
     imageUrl: string | null
-    shortenedUrl: string | null
+    slug: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -907,7 +907,7 @@ export namespace Prisma {
     title: number
     description: number
     imageUrl: number
-    shortenedUrl: number
+    slug: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -920,7 +920,7 @@ export namespace Prisma {
     title?: true
     description?: true
     imageUrl?: true
-    shortenedUrl?: true
+    slug?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -931,7 +931,7 @@ export namespace Prisma {
     title?: true
     description?: true
     imageUrl?: true
-    shortenedUrl?: true
+    slug?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -942,7 +942,7 @@ export namespace Prisma {
     title?: true
     description?: true
     imageUrl?: true
-    shortenedUrl?: true
+    slug?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -1026,7 +1026,7 @@ export namespace Prisma {
     title: string
     description: string | null
     imageUrl: string | null
-    shortenedUrl: string
+    slug: string
     createdAt: Date
     updatedAt: Date
     _count: UrlOpenGraphMetadataCountAggregateOutputType | null
@@ -1054,7 +1054,7 @@ export namespace Prisma {
     title?: boolean
     description?: boolean
     imageUrl?: boolean
-    shortenedUrl?: boolean
+    slug?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["urlOpenGraphMetadata"]>
@@ -1065,7 +1065,7 @@ export namespace Prisma {
     title?: boolean
     description?: boolean
     imageUrl?: boolean
-    shortenedUrl?: boolean
+    slug?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["urlOpenGraphMetadata"]>
@@ -1076,7 +1076,7 @@ export namespace Prisma {
     title?: boolean
     description?: boolean
     imageUrl?: boolean
-    shortenedUrl?: boolean
+    slug?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["urlOpenGraphMetadata"]>
@@ -1087,12 +1087,12 @@ export namespace Prisma {
     title?: boolean
     description?: boolean
     imageUrl?: boolean
-    shortenedUrl?: boolean
+    slug?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UrlOpenGraphMetadataOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "url" | "title" | "description" | "imageUrl" | "shortenedUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["urlOpenGraphMetadata"]>
+  export type UrlOpenGraphMetadataOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "url" | "title" | "description" | "imageUrl" | "slug" | "createdAt" | "updatedAt", ExtArgs["result"]["urlOpenGraphMetadata"]>
 
   export type $UrlOpenGraphMetadataPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "UrlOpenGraphMetadata"
@@ -1103,7 +1103,7 @@ export namespace Prisma {
       title: string
       description: string | null
       imageUrl: string | null
-      shortenedUrl: string
+      slug: string
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["urlOpenGraphMetadata"]>
@@ -1534,7 +1534,7 @@ export namespace Prisma {
     readonly title: FieldRef<"UrlOpenGraphMetadata", 'String'>
     readonly description: FieldRef<"UrlOpenGraphMetadata", 'String'>
     readonly imageUrl: FieldRef<"UrlOpenGraphMetadata", 'String'>
-    readonly shortenedUrl: FieldRef<"UrlOpenGraphMetadata", 'String'>
+    readonly slug: FieldRef<"UrlOpenGraphMetadata", 'String'>
     readonly createdAt: FieldRef<"UrlOpenGraphMetadata", 'DateTime'>
     readonly updatedAt: FieldRef<"UrlOpenGraphMetadata", 'DateTime'>
   }
@@ -1923,7 +1923,7 @@ export namespace Prisma {
     title: 'title',
     description: 'description',
     imageUrl: 'imageUrl',
-    shortenedUrl: 'shortenedUrl',
+    slug: 'slug',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -2014,7 +2014,7 @@ export namespace Prisma {
     title?: StringFilter<"UrlOpenGraphMetadata"> | string
     description?: StringNullableFilter<"UrlOpenGraphMetadata"> | string | null
     imageUrl?: StringNullableFilter<"UrlOpenGraphMetadata"> | string | null
-    shortenedUrl?: StringFilter<"UrlOpenGraphMetadata"> | string
+    slug?: StringFilter<"UrlOpenGraphMetadata"> | string
     createdAt?: DateTimeFilter<"UrlOpenGraphMetadata"> | Date | string
     updatedAt?: DateTimeFilter<"UrlOpenGraphMetadata"> | Date | string
   }
@@ -2025,7 +2025,7 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrderInput | SortOrder
     imageUrl?: SortOrderInput | SortOrder
-    shortenedUrl?: SortOrder
+    slug?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -2033,16 +2033,16 @@ export namespace Prisma {
   export type UrlOpenGraphMetadataWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     url?: string
+    slug?: string
     AND?: UrlOpenGraphMetadataWhereInput | UrlOpenGraphMetadataWhereInput[]
     OR?: UrlOpenGraphMetadataWhereInput[]
     NOT?: UrlOpenGraphMetadataWhereInput | UrlOpenGraphMetadataWhereInput[]
     title?: StringFilter<"UrlOpenGraphMetadata"> | string
     description?: StringNullableFilter<"UrlOpenGraphMetadata"> | string | null
     imageUrl?: StringNullableFilter<"UrlOpenGraphMetadata"> | string | null
-    shortenedUrl?: StringFilter<"UrlOpenGraphMetadata"> | string
     createdAt?: DateTimeFilter<"UrlOpenGraphMetadata"> | Date | string
     updatedAt?: DateTimeFilter<"UrlOpenGraphMetadata"> | Date | string
-  }, "id" | "url">
+  }, "id" | "url" | "slug">
 
   export type UrlOpenGraphMetadataOrderByWithAggregationInput = {
     id?: SortOrder
@@ -2050,7 +2050,7 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrderInput | SortOrder
     imageUrl?: SortOrderInput | SortOrder
-    shortenedUrl?: SortOrder
+    slug?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UrlOpenGraphMetadataCountOrderByAggregateInput
@@ -2067,7 +2067,7 @@ export namespace Prisma {
     title?: StringWithAggregatesFilter<"UrlOpenGraphMetadata"> | string
     description?: StringNullableWithAggregatesFilter<"UrlOpenGraphMetadata"> | string | null
     imageUrl?: StringNullableWithAggregatesFilter<"UrlOpenGraphMetadata"> | string | null
-    shortenedUrl?: StringWithAggregatesFilter<"UrlOpenGraphMetadata"> | string
+    slug?: StringWithAggregatesFilter<"UrlOpenGraphMetadata"> | string
     createdAt?: DateTimeWithAggregatesFilter<"UrlOpenGraphMetadata"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"UrlOpenGraphMetadata"> | Date | string
   }
@@ -2078,7 +2078,7 @@ export namespace Prisma {
     title: string
     description?: string | null
     imageUrl?: string | null
-    shortenedUrl: string
+    slug: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -2089,7 +2089,7 @@ export namespace Prisma {
     title: string
     description?: string | null
     imageUrl?: string | null
-    shortenedUrl: string
+    slug: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -2100,7 +2100,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    shortenedUrl?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2111,7 +2111,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    shortenedUrl?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2122,7 +2122,7 @@ export namespace Prisma {
     title: string
     description?: string | null
     imageUrl?: string | null
-    shortenedUrl: string
+    slug: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -2133,7 +2133,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    shortenedUrl?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2144,7 +2144,7 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    shortenedUrl?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -2201,7 +2201,7 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrder
     imageUrl?: SortOrder
-    shortenedUrl?: SortOrder
+    slug?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -2212,7 +2212,7 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrder
     imageUrl?: SortOrder
-    shortenedUrl?: SortOrder
+    slug?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -2223,7 +2223,7 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrder
     imageUrl?: SortOrder
-    shortenedUrl?: SortOrder
+    slug?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }

@@ -15,10 +15,9 @@ model UrlOpenGraphMetadata {
   title       String
   description String?
   imageUrl    String?
-  shortenedUrl String
+  slug        String   @unique
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  @@index([url])
   @@map("url_open_graph_metadata")
 }

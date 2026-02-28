@@ -1,0 +1,51 @@
+import { IsBoolean, IsOptional, IsString, IsUrl, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+import { JSONSchema } from 'class-validator-jsonschema';
+
+export class UrlMetadataDto {
+  @IsUrl()
+  @JSONSchema({
+    description: 'Original URL that was parsed',
+    example: 'https://github.com/expressjs/express',
+  })
+  originalUrl!: string;
+  @IsString()
+  @JSONSchema({
+    description: 'Page title from og:title or <title> tag',
+    example: 'Express - Fast, unopinionated, minimalist web framework for Node.js',
+  })
+  title!: string;
+
+  @IsOptional()
+  @IsString()
+  @JSONSchema({
+    description: 'Page description from og:description or meta description',
+    example: 'Fast, unopinionated, minimalist web framework for Node.js',
+  })
+  description?: string;
+
+  @IsOptional()
+  @IsUrl()
+  @JSONSchema({
+    description: 'Preview image URL from og:image',
+    example: 'https://repository-images.githubusercontent.com/237159695/image.png',
+  })
+  image?: string;
+
+  @IsUrl()
+  @JSONSchema({
+    description: 'Slug',
+    example: '21_daw',
+  })
+  slug!: string;
+}
+
+export class UrlMetadataResponseDto {
+  @IsBoolean()
+  @JSONSchema({ example: true })
+  ok!: boolean;
+
+  @ValidateNested()
+  @Type(() => UrlMetadataDto)
+  data!: UrlMetadataDto;
+}

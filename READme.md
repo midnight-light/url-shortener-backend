@@ -11,17 +11,17 @@ cp .env.example .env
 # 3. Собрать и запустить
 docker compose build --no-cache
 docker compose up -d
-
-# 4. Приложение доступно на
------------------------------
-http://localhost:3000
-
-Swagger: http://localhost:3000/swagger
-
-API: http://localhost:3000/api
--------------------------------
-
 ```
+
+### Основыне ссылки:
+
+| Сервис       | URL / адрес                    | Описание                   |
+| ------------ | ------------------------------ | -------------------------- |
+| API          | http://localhost:3000/api      | REST API endpoints         |
+| Swagger      | http://localhost:3000/api-docs | API документация           |
+| Health Check | http://localhost:3000/status   | Проверка работоспособности |
+| PostgreSQL   | localhost:5432                 | База данных                |
+| Debug Port   | localhost:9229                 | debugger                   |
 
 ### Полезные команды
 
