@@ -8,7 +8,7 @@ import {
 import { Type } from 'class-transformer';
 import { JSONSchema } from 'class-validator-jsonschema';
 
-class UrlOpenGraphMetadataData {
+export class UrlMetadataDto {
   @IsUrl()
   @JSONSchema({
     description: 'Original URL that was parsed',
@@ -48,12 +48,12 @@ class UrlOpenGraphMetadataData {
   shortenedUrl!: string;
 }
 
-export class UrlOpenGraphMetadataResponseDto {
+export class UrlMetadataResponseDto {
   @IsBoolean()
   @JSONSchema({ example: true })
-  success!: boolean;
+  ok!: boolean;
 
   @ValidateNested()
-  @Type(() => UrlOpenGraphMetadataData)
-  data!: UrlOpenGraphMetadataData;
+  @Type(() => UrlMetadataDto)
+  data!: UrlMetadataDto;
 }
