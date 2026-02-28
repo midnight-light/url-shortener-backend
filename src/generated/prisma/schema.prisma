@@ -1,0 +1,23 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+model UrlOpenGraphMetadata {
+  id           String   @id @default(uuid())
+  url          String   @unique
+  title        String
+  description  String?
+  imageUrl     String?
+  shortenedUrl String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([url])
+  @@map("url_open_graph_metadata")
+}

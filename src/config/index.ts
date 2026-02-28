@@ -1,0 +1,143 @@
+import dotenv from 'dotenv';
+import Joi from 'joi';
+
+import {
+  appSchema,
+  databaseSchema,
+  loggingSchema,
+  rateLimitSchema,
+  securitySchema,
+  swaggerSchema,
+} from './schemas';
+import type {
+  IAppConfig,
+  IConfig,
+  IDatabaseConfig,
+  ILoggingConfig,
+  IRateLimitConfig,
+  ISecurityConfig,
+  IServicesConfig,
+  ISwaggerConfig,
+  IValidatedEnv,
+} from './types/env.types';
+import {
+  applyProductionValidation,
+  validateEnv,
+} from './validators/env.validator';
+
+dotenv.config();
+
+const baseEnvSchema = Joi.object({
+  ...appSchema,
+  ...databaseSchema,
+  ...securitySchema,
+  ...loggingSchema,
+  ...swaggerSchema,
+  ...rateLimitSchema,
+}).unknown(true);
+
+const envSchema = applyProductionValidation(
+  baseEnvSchema,
+  (process.env.NODE_ENV as IValidatedEnv['NODE_ENV']) || 'development',
+);
+
+const validatedEnv = validateEnv(envSchema, process.env);
+
+/**
+ * @description Application configuration
+ */
+const app: IAppConfig = {
+  env: validatedEnv.NODE_ENV,
+  name: validatedEnv.APP_NAME,
+  description: validatedEnv.APP_DESCRIPTION,
+  version: validatedEnv.APP_VERSION,
+  port: validatedEnv.PORT,
+  schema: validatedEnv.APP_SCHEMA,
+  host: validatedEnv.APP_HOST,
+  banner: validatedEnv.APP_BANNER,
+  apiPrefix: validatedEnv.API_PREFIX,
+  isProduction: validatedEnv.NODE_ENV === 'production',
+  isDevelopment: validatedEnv.NODE_ENV === 'development',
+  isTest: validatedEnv.NODE_ENV === 'test',
+  dirs: {
+    controllers: [validatedEnv.CONTROLLERS_DIR],
+    middlewares: [validatedEnv.MIDDLEWARES_DIR],
+    interceptors: [validatedEnv.INTERCEPTORS_DIR],
+  },
+};
+
+/**
+ * @description Database configuration
+ */
+const database: IDatabaseConfig = {
+  url: validatedEnv.DATABASE_URL as string,
+};
+
+/**
+ * @description External services configuration
+ */
+const services: IServicesConfig = {
+  redis: {
+    url: validatedEnv.REDIS_URL,
+  },
+};
+
+/**
+ * @description Security configuration
+ */
+const security: ISecurityConfig = {
+  corsOrigin: validatedEnv.CORS_ORIGIN,
+};
+
+/**
+ * @description Logging configuration
+ */
+const logging: ILoggingConfig = {
+  level: validatedEnv.LOG_LEVEL,
+};
+
+/**
+ * @description Swagger configuration
+ */
+const swagger: ISwaggerConfig = {
+  enabled: validatedEnv.SWAGGER_ENABLED,
+  route: validatedEnv.SWAGGER_ROUTE,
+};
+
+/**
+ * @description Rate limiting configuration
+ */
+const rateLimit: IRateLimitConfig = {
+  windowMs: validatedEnv.RATE_LIMIT_WINDOW,
+  max: validatedEnv.RATE_LIMIT_MAX,
+};
+
+export const config: IConfig = Object.freeze({
+  app,
+  database,
+  services,
+  security,
+  logging,
+  swagger,
+  rateLimit,
+});
+
+export type { IConfig } from './types/env.types';
+export type {
+  IAppConfig,
+  IDatabaseConfig,
+  ILoggingConfig,
+  IRateLimitConfig,
+  ISecurityConfig,
+  IServicesConfig,
+  ISwaggerConfig,
+} from './types/env.types';
+
+/**
+ * @description Helper functions
+ */
+export const isProduction = (): boolean => config.app.isProduction;
+
+export const isDevelopment = (): boolean => config.app.isDevelopment;
+
+export const isTest = (): boolean => config.app.isTest;

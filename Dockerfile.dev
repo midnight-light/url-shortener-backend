@@ -1,0 +1,29 @@
+FROM node:22-alpine
+
+# install dependencies for native modules and prisma
+RUN apk add --no-cache \
+    python3 \
+    make \
+    g++ \
+    openssl \
+    postgresql-client
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+
+RUN npm ci --ignore-scripts
+
+COPY . .
+
+# generate prisma client
+RUN npx prisma generate --schema=src/prisma/schema.prisma
+
+# app port
+EXPOSE 3000
+
+# debug port
+EXPOSE 9229
+
+# start app with hot-reload
+CMD ["npx", "ts-node-dev", "--respawn", "--poll", "-r", "tsconfig-paths/register", "src/app.ts"]

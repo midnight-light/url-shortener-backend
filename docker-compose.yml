@@ -1,0 +1,85 @@
+services:
+  # ======================
+  # PostgreSQL 16
+  # ======================
+  postgres:
+    image: postgres:16-alpine
+    container_name: url-preview-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+      POSTGRES_DB: ${DATABASE_DATABASE}
+      # Performance tuning for development
+      POSTGRES_INITDB_ARGS: '--encoding=UTF8 --lc-collate=en_US.UTF-8 --lc-ctype=en_US.UTF-8'
+    ports:
+      - '${DATABASE_PORT:-5432}:5432'
+    volumes:
+      # Persistent storage — data will survive docker compose down
+      - postgres_data:/var/lib/postgresql/data
+      # Optional: init scripts are executed on the first run
+      # - ./docker/postgres/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${DATABASE_USERNAME} -d ${DATABASE_DATABASE}',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - app-network
+    # PostgreSQL performance tuning for dev
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - max_connections=200
+      - -c
+      - log_statement=all
+      - -c
+      - log_duration=on
+
+  # ======================
+  # Node.js Application
+  # ======================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: url-preview-app
+    restart: unless-stopped
+    ports:
+      - '${PORT:-3000}:3000'
+      # Debug port
+      - '9229:9229'
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://${DATABASE_USERNAME}:${DATABASE_PASSWORD}@postgres:${DATABASE_PORT}/${DATABASE_DATABASE}?schema=public
+    volumes:
+      # Source code with delegated consistency for better performance on Mac
+      - ./src:/app/src:delegated
+      - /app/src/generated
+      - ./tsconfig.json:/app/tsconfig.json:ro
+      - ./.env:/app/.env:ro
+      # Prevent node_modules from being overwritten
+      - /app/node_modules
+      # Mount Prisma schema for hot-reload
+      - ./src/prisma:/app/src/prisma:delegated
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

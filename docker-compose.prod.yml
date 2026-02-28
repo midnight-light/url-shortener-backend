@@ -1,0 +1,122 @@
+services:
+  # ======================
+  # PostgreSQL 16
+  # ======================
+  postgres:
+    image: postgres:16-alpine
+    container_name: url-preview-postgres-prod
+    restart: always
+    environment:
+      POSTGRES_USER: ${TYPEORM_USERNAME}
+      POSTGRES_PASSWORD: ${TYPEORM_PASSWORD}
+      POSTGRES_DB: ${TYPEORM_DATABASE}
+    ports:
+      - '${TYPEORM_PORT:-5432}:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/backups:/backups
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${TYPEORM_USERNAME} -d ${TYPEORM_DATABASE}',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+    # performance tuning
+    command:
+      - postgres
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - effective_cache_size=1536MB
+      - -c
+      - max_connections=100
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - effective_io_concurrency=200
+      - -c
+      - wal_buffers=16MB
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - log_statement=ddl
+      - -c
+      - log_min_duration_statement=1000
+
+  # ======================
+  # Node.js Application
+  # ======================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: url-preview-app-prod
+    restart: always
+    ports:
+      - '${PORT:-3000}:3000'
+    environment:
+      TYPEORM_HOST: postgres
+      TYPEORM_PORT: 5432
+      TYPEORM_CONNECTION: postgres
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${TYPEORM_USERNAME}:${TYPEORM_PASSWORD}@postgres:5432/${TYPEORM_DATABASE}?schema=public&connection_limit=10
+    env_file:
+      - .env.production
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app-network
+    # limits
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+
+  # ======================
+  # Backup Service
+  # ======================
+  backup:
+    image: postgres:16-alpine
+    container_name: url-preview-backup
+    environment:
+      POSTGRES_USER: ${TYPEORM_USERNAME}
+      POSTGRES_PASSWORD: ${TYPEORM_PASSWORD}
+      POSTGRES_DB: ${TYPEORM_DATABASE}
+      PGHOST: postgres
+    volumes:
+      - ./docker/postgres/backups:/backups
+    networks:
+      - app-network
+    depends_on:
+      - postgres
+    command: >
+      sh -c "
+        while true; do
+          pg_dump -U ${TYPEORM_USERNAME} -d ${TYPEORM_DATABASE} -F c -f /backups/backup_$$(date +%Y%m%d_%H%M%S).dump
+          sleep 86400
+        done
+      "
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge
