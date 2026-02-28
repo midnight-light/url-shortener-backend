@@ -8,7 +8,13 @@ import {
 import { Type } from 'class-transformer';
 import { JSONSchema } from 'class-validator-jsonschema';
 
-class UrlOpenGraphMetadata {
+class UrlOpenGraphMetadataData {
+  @IsUrl()
+  @JSONSchema({
+    description: 'Original URL that was parsed',
+    example: 'https://github.com/expressjs/express',
+  })
+  originalUrl!: string;
   @IsString()
   @JSONSchema({
     description: 'Page title from og:title or <title> tag',
@@ -33,19 +39,6 @@ class UrlOpenGraphMetadata {
       'https://repository-images.githubusercontent.com/237159695/image.png',
   })
   image?: string;
-}
-
-class UrlOpenGraphMetadataData {
-  @IsUrl()
-  @JSONSchema({
-    description: 'Original URL that was parsed',
-    example: 'https://github.com/expressjs/express',
-  })
-  originalUrl!: string;
-
-  @ValidateNested()
-  @Type(() => UrlOpenGraphMetadata)
-  metadata!: UrlOpenGraphMetadata;
 
   @IsUrl()
   @JSONSchema({
