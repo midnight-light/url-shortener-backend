@@ -123,7 +123,7 @@ exports.Prisma.UrlOpenGraphMetadataScalarFieldEnum = {
   title: 'title',
   description: 'description',
   imageUrl: 'imageUrl',
-  shortenedUrl: 'shortenedUrl',
+  slug: 'slug',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

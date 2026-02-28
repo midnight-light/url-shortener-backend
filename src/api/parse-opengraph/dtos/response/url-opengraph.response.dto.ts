@@ -1,10 +1,4 @@
-import {
-  IsBoolean,
-  IsOptional,
-  IsString,
-  IsUrl,
-  ValidateNested,
-} from 'class-validator';
+import { IsBoolean, IsOptional, IsString, IsUrl, ValidateNested } from 'class-validator';
 import { Type } from 'class-transformer';
 import { JSONSchema } from 'class-validator-jsonschema';
 
@@ -18,8 +12,7 @@ export class UrlMetadataDto {
   @IsString()
   @JSONSchema({
     description: 'Page title from og:title or <title> tag',
-    example:
-      'Express - Fast, unopinionated, minimalist web framework for Node.js',
+    example: 'Express - Fast, unopinionated, minimalist web framework for Node.js',
   })
   title!: string;
 
@@ -35,17 +28,16 @@ export class UrlMetadataDto {
   @IsUrl()
   @JSONSchema({
     description: 'Preview image URL from og:image',
-    example:
-      'https://repository-images.githubusercontent.com/237159695/image.png',
+    example: 'https://repository-images.githubusercontent.com/237159695/image.png',
   })
   image?: string;
 
   @IsUrl()
   @JSONSchema({
-    description: 'Shortened URL',
-    example: 'https://short.url/1234567890',
+    description: 'Slug',
+    example: '21_daw',
   })
-  shortenedUrl!: string;
+  slug!: string;
 }
 
 export class UrlMetadataResponseDto {
