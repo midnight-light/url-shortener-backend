@@ -2,7 +2,7 @@ import { Body, Get, HttpCode, JsonController } from 'routing-controllers';
 import { OpenAPI, ResponseSchema } from 'routing-controllers-openapi';
 import { Service } from 'typedi';
 import { UrlOpenGraphMetadataResponseDto } from './dtos/response/url-opengraph.response.dto';
-import { ParseUrlRequestDto } from './dtos/request/url-opengraph.request.dto';
+import { ParseUrlRequestDto } from './dtos/request/parse-url.request.dto';
 import { Logger } from '@/lib/logger';
 
 @Service()
