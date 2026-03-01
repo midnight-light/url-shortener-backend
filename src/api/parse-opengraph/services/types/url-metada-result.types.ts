@@ -3,5 +3,5 @@ export interface IUrlMetadataResult {
   title: string;
   description?: string;
   image?: string;
-  slug: string;
+  shortUrl: string;
 }

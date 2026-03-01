@@ -15,6 +15,13 @@ export class UrlMetadataRepository {
     });
   }
 
+  async findBySlug(slug: string): Promise<UrlOpenGraphMetadata | null> {
+    this.logger.info(`${this.findBySlug.name} Finding URL metadata for slug: ${slug}`);
+    return this.prisma.urlOpenGraphMetadata.findUnique({
+      where: { slug },
+    });
+  }
+
   async upsert(data: ICreateUrlMetadataDto): Promise<UrlOpenGraphMetadata> {
     this.logger.info(`${this.upsert.name} Upserting URL metadata for: ${data.url}`);
     return this.prisma.urlOpenGraphMetadata.upsert({

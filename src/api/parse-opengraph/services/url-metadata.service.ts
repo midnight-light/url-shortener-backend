@@ -70,24 +70,20 @@ export class UrlMetadataService {
     return { title, description, imageUrl };
   }
 
-  /**
-   * @description Generates a shortened URL from config.appp.host + slug
-   */
   private generateSlug(): string {
-    const domain = config.app.isDevelopment ? `${config.app.host}:${config.app.port}` : config.app.host;
-    const baseUrl = `${config.app.schema}://${domain}`;
-
     const slug = randomUUID().replace(/-/g, '').slice(0, 8);
-    return `${baseUrl}/${slug}`;
+    return slug;
   }
 
   private toResult(record: UrlOpenGraphMetadata): IUrlMetadataResult {
+    const domain = config.app.isDevelopment ? `${config.app.host}:${config.app.port}` : config.app.host;
+    const shortUrl = `${config.app.schema}://${domain}/${record.slug}`;
     return {
       originalUrl: record.url,
       title: record.title,
       ...(record.description ? { description: record.description } : {}),
       ...(record.imageUrl ? { image: record.imageUrl } : {}),
-      slug: record.slug,
+      shortUrl,
     };
   }
 }
