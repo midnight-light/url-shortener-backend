@@ -79,7 +79,8 @@ export class UrlMetadataService {
   }
 
   private toResult(record: UrlOpenGraphMetadata): IUrlMetadataResult {
-    const shortUrl = `${config.app.schema}://${config.app.host}/${record.slug}`;
+    const domain = config.app.isDevelopment ? `${config.app.host}:${config.app.port}` : config.app.host;
+    const shortUrl = `${config.app.schema}://${domain}/${record.slug}`;
     return {
       originalUrl: record.url,
       title: record.title,
