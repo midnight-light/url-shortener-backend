@@ -34,10 +34,10 @@ export class UrlMetadataDto {
 
   @IsUrl()
   @JSONSchema({
-    description: 'Slug',
-    example: '21_daw',
+    description: 'Short URL',
+    example: 'https://short.url/21_daw',
   })
-  slug!: string;
+  shortUrl!: string;
 }
 
 export class UrlMetadataResponseDto {
