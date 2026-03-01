@@ -1,14 +1,7 @@
 import dotenv from 'dotenv';
 import Joi from 'joi';
 
-import {
-  appSchema,
-  databaseSchema,
-  loggingSchema,
-  rateLimitSchema,
-  securitySchema,
-  swaggerSchema,
-} from './schemas';
+import { appSchema, databaseSchema, loggingSchema, rateLimitSchema, securitySchema, swaggerSchema } from './schemas';
 import type {
   IAppConfig,
   IConfig,
@@ -20,10 +13,7 @@ import type {
   ISwaggerConfig,
   IValidatedEnv,
 } from './types/env.types';
-import {
-  applyProductionValidation,
-  validateEnv,
-} from './validators/env.validator';
+import { applyProductionValidation, validateEnv } from './validators/env.validator';
 
 dotenv.config();
 
@@ -86,7 +76,8 @@ const services: IServicesConfig = {
  * @description Security configuration
  */
 const security: ISecurityConfig = {
-  corsOrigin: validatedEnv.CORS_ORIGIN,
+  corsOrigin:
+    validatedEnv.CORS_ORIGIN === '*' ? '*' : validatedEnv.CORS_ORIGIN.split(',').map((origin) => origin.trim()),
 };
 
 /**

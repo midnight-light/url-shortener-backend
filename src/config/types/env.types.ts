@@ -1,13 +1,6 @@
 export type NodeEnvironment = 'development' | 'production' | 'test' | 'staging';
 
-export type LogLevel =
-  | 'error'
-  | 'warn'
-  | 'info'
-  | 'http'
-  | 'verbose'
-  | 'debug'
-  | 'silly';
+export type LogLevel = 'error' | 'warn' | 'info' | 'http' | 'verbose' | 'debug' | 'silly';
 
 export interface IValidatedEnv {
   /** APP CONFIG */
@@ -76,7 +69,7 @@ export interface IServicesConfig {
 }
 
 export interface ISecurityConfig {
-  readonly corsOrigin: string;
+  readonly corsOrigin: string | string[];
 }
 
 export interface ILoggingConfig {
