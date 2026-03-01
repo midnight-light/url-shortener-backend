@@ -1,4 +1,4 @@
-import { Body, Get, HttpCode, JsonController } from 'routing-controllers';
+import { Body, HttpCode, JsonController, Post } from 'routing-controllers';
 import { OpenAPI, ResponseSchema } from 'routing-controllers-openapi';
 import { Service } from 'typedi';
 import { ParseUrlRequestDto } from './dtos/request/parse-url.request.dto';
@@ -16,7 +16,7 @@ export class ParseUrlMetadataController {
 
   constructor(private readonly urlMetadataService: UrlMetadataService) {}
 
-  @Get('/parse')
+  @Post('/parse')
   @HttpCode(200)
   @OpenAPI({
     summary: 'Parse and save Open Graph metadata by URL',
