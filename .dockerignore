@@ -1,0 +1,64 @@
+# Node.js dependencies - САМОЕ ВАЖНОЕ!
+node_modules
+npm-debug.log
+yarn-error.log
+package-lock.json*  # Не нужно копировать lock file дважды
+
+# Prisma generated files - будут сгенерированы в контейнере
+src/generated
+
+# TypeScript compiled output - будет собран в контейнере
+dist
+build
+*.tsbuildinfo
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Testing
+coverage
+.nyc_output
+test-results
+
+# Environment variables - НЕ копируем в образ!
+.env
+.env.local
+.env.*.local
+
+# Docker files - не нужны внутри контейнера
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Documentation
+README.md
+docs
+*.md
+
+# Temporary files
+tmp
+temp
+*.tmp

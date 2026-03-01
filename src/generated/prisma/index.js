@@ -131,7 +131,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/Users/vladimir/Desktop/projects/job-offer-test-task/url-shortoner-preview/src/generated/prisma",
+      "value": "/Users/vladimir/Desktop/projects/job-offer-test-task/url-shortoner-backend/src/generated/prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -145,7 +145,7 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/Users/vladimir/Desktop/projects/job-offer-test-task/url-shortoner-preview/src/prisma/schema.prisma",
+    "sourceFilePath": "/Users/vladimir/Desktop/projects/job-offer-test-task/url-shortoner-backend/src/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {

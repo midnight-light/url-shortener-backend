@@ -14,6 +14,17 @@ export class AppError extends Error {
     Object.setPrototypeOf(this, new.target.prototype);
     Error.captureStackTrace(this, this.constructor);
   }
+
+  toJSON(): Record<string, unknown> {
+    return {
+      message: this.message,
+      statusCode: this.statusCode,
+      isOperational: this.isOperational,
+      ...(process.env.NODE_ENV === 'development' && {
+        stack: this.stack?.split('\n').slice(0, 5),
+      }),
+    };
+  }
 }
 
 export class UnauthorizedError extends AppError {

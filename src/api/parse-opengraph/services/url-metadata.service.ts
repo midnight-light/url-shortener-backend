@@ -28,7 +28,13 @@ export class UrlMetadataService {
       }
     }
 
-    const ogData = await this.fetchOgMetadata(dto.url);
+    let ogData;
+    try {
+      ogData = await this.fetchOgMetadata(dto.url);
+    } catch (error) {
+      this.logger.error(`Error fetching Open Graph metadata for: ${dto.url}`, error);
+      throw new BadRequestError(`Could not fetch metadata for the provided URL: ${dto.url}`);
+    }
 
     const slug = this.generateSlug();
 
@@ -58,6 +64,8 @@ export class UrlMetadataService {
         redirect: 'follow',
       },
     });
+
+    this.logger.info(`OGS result: ${JSON.stringify(result, null, 2)}`);
 
     if (error) {
       this.logger.warn(`OGS failed for "${url}": ${JSON.stringify(result.error)}`);
