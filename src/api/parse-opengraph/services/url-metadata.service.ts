@@ -74,20 +74,18 @@ export class UrlMetadataService {
    * @description Generates a shortened URL from config.appp.host + slug
    */
   private generateSlug(): string {
-    const domain = config.app.isDevelopment ? `${config.app.host}:${config.app.port}` : config.app.host;
-    const baseUrl = `${config.app.schema}://${domain}`;
-
     const slug = randomUUID().replace(/-/g, '').slice(0, 8);
-    return `${baseUrl}/${slug}`;
+    return slug;
   }
 
   private toResult(record: UrlOpenGraphMetadata): IUrlMetadataResult {
+    const shortUrl = `${config.app.schema}://${config.app.host}/${record.slug}`;
     return {
       originalUrl: record.url,
       title: record.title,
       ...(record.description ? { description: record.description } : {}),
       ...(record.imageUrl ? { image: record.imageUrl } : {}),
-      slug: record.slug,
+      shortUrl,
     };
   }
 }
