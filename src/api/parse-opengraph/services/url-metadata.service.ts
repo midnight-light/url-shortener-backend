@@ -70,9 +70,6 @@ export class UrlMetadataService {
     return { title, description, imageUrl };
   }
 
-  /**
-   * @description Generates a shortened URL from config.appp.host + slug
-   */
   private generateSlug(): string {
     const slug = randomUUID().replace(/-/g, '').slice(0, 8);
     return slug;
